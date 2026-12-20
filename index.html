@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuel Polanco — Systems Engineering</title>
+  <meta name="description" content="Personal engineering portfolio for Manuel Polanco, a final semester Systems Engineering student focused on cloud architecture and GreenOps." />
+  <link rel="icon" href="docs\deer-icon.png" type="image/x-icon" />
+
+  <!-- Google Fonts: Newsreader (serif), Inter (sans), JetBrains Mono (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F4EE',
+            surface: '#FAF8F5',
+            surfaceMuted: '#EFEAE0',
+            hairline: '#D8CFC2',
+            ink: '#1F1D1A',
+            stone: '#5C5348',
+            slateAccent: '#3B82A6',
+            slateAccentHover: '#316E8E',
+            earth: '#8B6B4A',
+            forest: '#46644B',
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <script>
+    (function () {
+      const storedTheme = localStorage.getItem("portfolio-theme");
+      const theme = storedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.textScale = localStorage.getItem("portfolio-text-scale") || "default";
+    })();
+  </script>
+
+  <style>
+    /* Tactile flat aesthetic: crisp hairlines, subtle focus rings, zero drop shadows */
+    :root {
+      --paper: #F7F4EE;
+      --surface: #FBF9F5;
+      --surface-muted: #EFEAE0;
+      --ink: #1F1D1A;
+      --stone: #5C5348;
+      --hairline: #D8CFC2;
+      --slate-accent: #3B82A6;
+      --slate-accent-hover: #316E8E;
+      --earth: #8B6B4A;
+      --forest: #46644B;
+      --hero-bg: #b0dae9;
+      --pill-bg: #FAF8F3;
+      --pill-text: #2E352F;
+      --pill-muted: #657068;
+      --text-scale: 1;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --paper: #171C19;
+      --surface: #202620;
+      --surface-muted: #293229;
+      --ink: #F1EBDD;
+      --stone: #C0B8A8;
+      --hairline: #465044;
+      --slate-accent: #86B5C8;
+      --slate-accent-hover: #A2CAD8;
+      --earth: #C09A70;
+      --forest: #73917A;
+      --hero-bg: #26372D;
+      --pill-bg: #202620;
+      --pill-text: #F1EBDD;
+      --pill-muted: #C0B8A8;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .bg-paper { background-color: var(--paper) !important; }
+    .bg-paper\/95 { background-color: color-mix(in srgb, var(--paper) 95%, transparent) !important; }
+    .bg-surface { background-color: var(--surface) !important; }
+    .bg-surfaceMuted { background-color: var(--surface-muted) !important; }
+    .text-ink { color: var(--ink) !important; }
+    .text-stone { color: var(--stone) !important; }
+    .text-earth { color: var(--earth) !important; }
+    .text-forest { color: var(--forest) !important; }
+    .text-slateAccent { color: var(--slate-accent) !important; }
+    .hover\:text-slateAccent:hover { color: var(--slate-accent) !important; }
+    .hover\:border-slateAccent:hover { border-color: var(--slate-accent) !important; }
+    .border-hairline { border-color: var(--hairline) !important; }
+    .divide-hairline > :not([hidden]) ~ :not([hidden]) { border-color: var(--hairline) !important; }
+    .bg-slateAccent { background-color: var(--slate-accent) !important; }
+    .hover\:bg-slateAccentHover:hover { background-color: var(--slate-accent-hover) !important; }
+
+    [data-text-scale="small"] { --text-scale: .94; }
+    [data-text-scale="large"] { --text-scale: 1.08; }
+    [data-text-scale="default"] { --text-scale: 1; }
+    [data-text-scale] .text-xs { font-size: calc(.75rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-sm { font-size: calc(.875rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-base { font-size: calc(1rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-lg { font-size: calc(1.125rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-xl { font-size: calc(1.25rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-2xl { font-size: calc(1.5rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-3xl { font-size: calc(1.875rem * var(--text-scale)) !important; }
+    [data-text-scale] .text-4xl { font-size: calc(2.25rem * var(--text-scale)) !important; }
+
+    .display-control {
+      height: 32px;
+      min-width: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color 160ms ease, color 160ms ease, background-color 220ms ease;
+    }
+    .display-control:hover,
+    .display-control:focus-visible {
+      border-color: var(--slate-accent);
+      color: var(--slate-accent);
+      outline: none;
+    }
+
+    .floating-header {
+      background: transparent;
+      border: 0;
+      pointer-events: none;
+    }
+    .floating-nav {
+      pointer-events: auto;
+      background: color-mix(in srgb, var(--pill-bg) 94%, transparent);
+      color: var(--pill-text);
+      border: 1px solid color-mix(in srgb, var(--hairline) 72%, transparent);
+      box-shadow: 0 8px 30px rgb(31 29 26 / 10%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .floating-nav a {
+      color: var(--pill-muted);
+    }
+    .floating-nav a:hover,
+    .floating-nav a:focus-visible {
+      color: var(--pill-text);
+    }
+    .floating-nav .nav-links {
+      min-width: 0;
+    }
+    .hero-editorial {
+      background: var(--hero-bg);
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    .handwritten {
+      font-family: "Comic Sans MS", "Segoe Print", cursive;
+      transform: rotate(-3deg);
+    }
+    .hero-name {
+      font-size: clamp(4.25rem, 10.5vw, 9.5rem);
+      line-height: .78;
+      letter-spacing: -.065em;
+    }
+    .note-card {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--hairline) 82%, transparent);
+      box-shadow: 0 18px 50px rgb(31 29 26 / 13%);
+    }
+    [data-theme="dark"] .floating-nav,
+    [data-theme="dark"] .note-card {
+      box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
+    }
+    [data-theme="dark"] .hero-editorial .hero-location {
+      color: #D6DED7;
+    }
+    @media (max-width: 767px) {
+      .floating-nav {
+        width: min(calc(100vw - 24px), 42rem);
+      }
+      .floating-nav .nav-links {
+        flex: 1;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .floating-nav .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .hero-name {
+        font-size: clamp(4rem, 20vw, 6.5rem);
+      }
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Drawer transition */
+    .drawer-backdrop {
+      transition: opacity 220ms ease;
+    }
+    .drawer-panel {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom subtle scrollbar inside modal */
+    .drawer-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .drawer-scroll::-webkit-scrollbar-track {
+      background: #F7F4EE;
+    }
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background: #D8CFC2;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-slateAccent/20 selection:text-ink">
+
+  <!-- Floating editorial navigation -->
+  <header class="floating-header sticky top-0 z-30 pt-3 sm:pt-4">
+    <div class="floating-nav mx-auto max-w-fit rounded-full px-2.5 py-2 flex items-center gap-2">
+      <a href="#top" class="group flex items-center gap-1.5 shrink-0 px-2" aria-label="Manuel, back to top">
+        <span class="handwritten text-sm">Manuel</span>
+        <img src="docs\deer-icon.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain" />
+      </a>
+      <nav aria-label="Primary navigation" class="nav-links flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
+        <a href="#case-studies" class="whitespace-nowrap px-2.5 py-1.5 rounded-full hover:bg-[var(--surface-muted)] transition-colors">work</a>
+        <a href="#how-i-work" class="whitespace-nowrap px-2.5 py-1.5 rounded-full hover:bg-[var(--surface-muted)] transition-colors">approach</a>
+        <a href="#credentials" class="whitespace-nowrap px-2.5 py-1.5 rounded-full hover:bg-[var(--surface-muted)] transition-colors">credentials</a>
+        <a href="#contact" class="whitespace-nowrap px-2.5 py-1.5 rounded-full hover:bg-[var(--surface-muted)] transition-colors">contact</a>
+      </nav>
+      <div class="flex items-center gap-1 shrink-0" aria-label="Display controls">
+        <button id="text-size-button" type="button" class="display-control font-serif text-sm" title="Change text size" aria-label="Change text size">A</button>
+        <button id="theme-toggle" type="button" class="display-control" title="Switch color theme" aria-label="Switch to dark theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.7A9 9 0 1 1 11.3 3a7 7 0 0 0 9.7 9.7Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-editorial mt-[-64px] pt-28 sm:pt-32 pb-14 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-16 items-center">
+        <div>
+          <p class="handwritten text-lg sm:text-xl text-[#A56844] mb-4">hi, I'm</p>
+          <h1 class="hero-name font-sans font-black text-[#F9F6EF] mb-8">
+            Manuel<br />Polanco
+          </h1>
+          <p class="max-w-xl rounded-[2.2rem] bg-[#F9F6EF] text-[#2F342F] px-6 sm:px-8 py-5 text-base sm:text-lg leading-relaxed">
+            I build and document thoughtful cloud and backend systems—with an emphasis on reliability, honest boundaries, and lower waste.
+          </p>
+          <p class="hero-location max-w-lg text-sm sm:text-base leading-relaxed text-[#35443A] mt-5">
+            Systems Engineering student focused on AWS architecture and GreenOps. Based in Punto Fijo, Venezuela; open to remote cloud and full-stack roles.
+          </p>
+        </div>
+
+        <div class="relative max-w-md w-full mx-auto lg:mt-8">
+          <div class="absolute -top-10 right-2 hidden sm:block rotate-3 bg-[#F9F6EF] border border-hairline rounded-sm px-3 py-2 text-xs text-[#4F554F] shadow-sm">
+            punto fijo, ve
+          </div>
+          <div class="note-card rounded-[22px] overflow-hidden">
+            <div class="px-5 py-4 flex items-center justify-between border-b border-hairline">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-stone">Currently</span>
+              <span class="h-2 w-2 rounded-full bg-forest"></span>
+            </div>
+            <div class="p-6 sm:p-7">
+              <p class="font-serif text-2xl text-ink mb-5">A few things in motion.</p>
+              <ul class="space-y-4 text-sm leading-relaxed text-stone">
+                <li class="flex gap-3"><span class="text-slateAccent">•</span><span><strong class="text-ink">Studying</strong> Systems Engineering in my final semester.</span></li>
+                <li class="flex gap-3"><span class="text-slateAccent">•</span><span><strong class="text-ink">Preparing</strong> for AWS Solutions Architect Associate.</span></li>
+                <li class="flex gap-3"><span class="text-slateAccent">•</span><span><strong class="text-ink">Building</strong> local engineering case studies and AWS proposals.</span></li>
+              </ul>
+              <a href="#case-studies" class="inline-flex items-center mt-6 text-sm font-medium text-slateAccent hover:text-ink transition-colors">
+                Explore my work <span class="ml-2">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Case Studies Section -->
+    <section id="case-studies" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-stone mb-2">01 / Selected Work</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Case Studies</h2>
+        </div>
+        <p class="text-sm text-stone max-w-sm">
+          Three academic projects refactored into clear engineering artifacts, separating implemented local runtimes from target cloud designs.
+        </p>
+      </div>
+
+      <!-- Case Study Cards Grid -->
+      <div class="grid grid-cols-1 gap-6">
+
+        <!-- Card 1: FlujoPro (Featured) -->
+        <article class="bg-surface border border-hairline rounded-[6px] p-6 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6">
+          <div class="space-y-4 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <span class="px-2.5 py-1 bg-slateAccent/10 text-slateAccent border border-slateAccent/25 rounded-[4px]">
+                Featured
+              </span>
+              <span class="text-earth">Implemented locally · AWS proposed</span>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">FlujoPro</h3>
+              <p class="text-sm sm:text-base text-stone leading-relaxed">
+                A TypeScript and Express commission tracker turned into a container security and AWS architecture case study. Runs locally as a hardened Docker setup with a non root user, multi stage build, health checks, scrypt passwords, and SQLite, paired with an honest proposed AWS target using ECS Fargate, RDS PostgreSQL, Redis, and a transactional outbox to S3 Object Lock.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs text-stone">
+              <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">Docker</span>
+              <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">TypeScript / Express</span>
+              <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">AWS Architecture</span>
+            </div>
+          </div>
+
+          <div class="flex md:flex-col items-start md:items-end gap-3 shrink-0 pt-1">
+            <button type="button"
+                    data-project="flujopro"
+                    class="open-drawer inline-flex items-center px-4 py-2.5 text-sm font-medium text-ink bg-paper border border-hairline hover:border-slateAccent hover:text-slateAccent rounded-[6px] transition-colors">
+              Read Notes
+              <span class="ml-2 font-mono text-xs">→</span>
+            </button>
+            <span class="font-mono text-xs text-stone/80">Local demo + schematic</span>
+          </div>
+        </article>
+
+        <!-- Two Secondary Cards Side by Side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Card 2: Smart Access -->
+          <article class="bg-surface border border-hairline rounded-[6px] p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="font-mono text-xs text-earth">
+                Full stack · Optional microservice
+              </div>
+
+              <div>
+                <h3 class="font-serif text-2xl text-ink mb-2">Smart Access</h3>
+                <p class="text-sm text-stone leading-relaxed">
+                  Administrative portal for personnel rosters, field assignments, leave requests, and report generation. Built with role based access control and an optional Python Flask facial verification microservice kept separate so the core Node.js application stays lightweight.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2 font-mono text-xs text-stone">
+                <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">Node.js</span>
+                <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">Python / Flask</span>
+                <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">RBAC &amp; Reports</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex items-center justify-between">
+              <button type="button"
+                      data-project="smart-access"
+                      class="open-drawer inline-flex items-center px-4 py-2 text-sm font-medium text-ink bg-paper border border-hairline hover:border-slateAccent hover:text-slateAccent rounded-[6px] transition-colors">
+                Read Notes
+                <span class="ml-2 font-mono text-xs">→</span>
+              </button>
+              <span class="font-mono text-xs text-stone/80">API + opt in service</span>
+            </div>
+          </article>
+
+          <!-- Card 3: PETMATCH -->
+          <article class="bg-surface border border-hairline rounded-[6px] p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="font-mono text-xs text-earth">
+                Dual environment parity
+              </div>
+
+              <div>
+                <h3 class="font-serif text-2xl text-ink mb-2">PETMATCH</h3>
+                <p class="text-sm text-stone leading-relaxed">
+                  Foster home and pet management PHP application built with zero frontend build step. Designed for clean environment parity between a zero dependency local SQLite setup with file sessions and opt in AWS RDS MySQL with shared Redis sessions.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2 font-mono text-xs text-stone">
+                <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">PHP 7.4+</span>
+                <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">SQLite / MySQL</span>
+                <span class="px-2.5 py-1 bg-surfaceMuted border border-hairline rounded-[4px]">Redis Sessions</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex items-center justify-between">
+              <button type="button"
+                      data-project="petmatch"
+                      class="open-drawer inline-flex items-center px-4 py-2 text-sm font-medium text-ink bg-paper border border-hairline hover:border-slateAccent hover:text-slateAccent rounded-[6px] transition-colors">
+                Read Notes
+                <span class="ml-2 font-mono text-xs">→</span>
+              </button>
+              <span class="font-mono text-xs text-stone/80">Docker Compose ready</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How I Work Section -->
+    <section id="how-i-work" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-hairline">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-wider text-stone mb-2">02 / Engineering Principles</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">How I Work</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-hairline md:border-t-0">
+        <!-- Column 1 -->
+        <div class="py-7 md:py-2 md:pr-8 border-b md:border-b-0 md:border-r border-hairline">
+          <p class="font-mono text-xs text-slateAccent mb-3">01</p>
+          <h3 class="font-serif text-xl text-ink mb-3">Honest Boundaries</h3>
+          <p class="text-sm leading-relaxed text-stone">
+            I explicitly separate what is implemented locally today from proposed cloud production designs. Documenting real trade offs and failure modes carries more value than leaving idle cloud clusters running for a demo.
+          </p>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="py-7 md:py-2 md:px-8 border-b md:border-b-0 md:border-r border-hairline">
+          <p class="font-mono text-xs text-forest mb-3">02</p>
+          <h3 class="font-serif text-xl text-ink mb-3">Resource Discipline</h3>
+          <p class="text-sm leading-relaxed text-stone">
+            Informed by Green Software Practitioner principles, I favor lean container builds, bounded database queries, clear retention rules, and making heavy services optional so systems avoid unnecessary compute and storage waste.
+          </p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="py-7 md:py-2 md:pl-8">
+          <p class="font-mono text-xs text-slateAccent mb-3">03</p>
+          <h3 class="font-serif text-xl text-ink mb-3">Practical Troubleshooting</h3>
+          <p class="text-sm leading-relaxed text-stone">
+            My habits come from hands on PC hardware diagnostics, systems engineering coursework, and first principles debugging. I prefer simple tools that can be read, inspected, and maintained without unnecessary layers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials & Education Section -->
+    <section id="credentials" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-stone mb-2">03 / Background</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">Credentials &amp; Education</h2>
+        </div>
+        <p class="font-mono text-xs text-stone">Updated Dec 2026</p>
+      </div>
+
+      <!-- Hairline-bordered ledger table -->
+      <div class="bg-surface border border-hairline rounded-[6px] divide-y divide-hairline">
+        <div class="p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <a href="https://badges.greensoftware.foundation/awards/1b40db86-b8ff-4516-a8b4-380fc089c551"
+               target="_blank" rel="noopener noreferrer"
+               class="text-sm sm:text-base font-medium text-ink hover:text-slateAccent transition-colors">
+              Green Software Practitioner <span class="font-mono text-xs" aria-hidden="true">↗</span>
+            </a>
+            <p class="text-xs sm:text-sm text-stone">Green Software Foundation</p>
+          </div>
+          <span class="font-mono text-xs text-earth tabular-nums shrink-0">Dec 2026</span>
+        </div>
+
+        <div class="p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-sm sm:text-base font-medium text-ink">B.S. Systems Engineering</p>
+            <p class="text-xs sm:text-sm text-stone">UNEFA · Final semester</p>
+          </div>
+          <span class="font-mono text-xs text-stone tabular-nums shrink-0">Expected Jul 2027</span>
+        </div>
+
+        <div class="p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <a href="https://www.credly.com/badges/01663763-d7f6-443b-9e6e-ff686ff7b8dd/public_url"
+               target="_blank" rel="noopener noreferrer"
+               class="text-sm sm:text-base font-medium text-ink hover:text-slateAccent transition-colors">
+              AWS Well Architected Proficient <span class="font-mono text-xs" aria-hidden="true">↗</span>
+            </a>
+            <p class="text-xs sm:text-sm text-stone">AWS Skill Builder</p>
+          </div>
+          <span class="font-mono text-xs text-stone tabular-nums shrink-0">Dec 2026</span>
+        </div>
+
+        <div class="p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-sm sm:text-base font-medium text-ink">AWS Certified Solutions Architect Associate (SAA-C03)</p>
+            <p class="text-xs sm:text-sm text-stone">Amazon Web Services · In preparation</p>
+          </div>
+          <span class="font-mono text-xs text-slateAccent tabular-nums shrink-0">Planned early 2027</span>
+        </div>
+
+        <div class="p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <a href="https://cert.efset.org/Kk9xet"
+               target="_blank" rel="noopener noreferrer"
+               class="text-sm sm:text-base font-medium text-ink hover:text-slateAccent transition-colors">
+              C2 English Proficiency · 75/100 <span class="font-mono text-xs" aria-hidden="true">↗</span>
+            </a>
+            <p class="text-xs sm:text-sm text-stone">EF SET · Fluent English &amp; native Spanish</p>
+          </div>
+          <span class="font-mono text-xs text-stone tabular-nums shrink-0">Feb 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16">
+      <div class="max-w-xl mb-10">
+        <p class="font-mono text-xs uppercase tracking-wider text-stone mb-2">04 / Contact</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight mb-4">Let us talk systems.</h2>
+        <p class="text-sm sm:text-base text-stone leading-relaxed">
+          Always glad to connect about cloud architecture, sustainable computing, or remote engineering opportunities.
+        </p>
+      </div>
+
+      <!-- Direct placeholder links (easy to edit with your real details) -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-14">
+        <a href="mailto:polancoa.manuel05@gmail.com"
+           class="inline-flex items-center px-4 py-2.5 text-sm font-medium text-ink bg-surface border border-hairline hover:border-slateAccent hover:text-slateAccent rounded-[6px] transition-colors">
+          Email · polancoa.manuel05@gmail.com
+        </a>
+        <a href="https://github.com/hightide-aless" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center px-4 py-2.5 text-sm font-medium text-ink bg-surface border border-hairline hover:border-slateAccent hover:text-slateAccent rounded-[6px] transition-colors">
+          GitHub ↗
+        </a>
+        <a href="https://www.linkedin.com/in/manuel388429-polanco-arias" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center px-4 py-2.5 text-sm font-medium text-ink bg-surface border border-hairline hover:border-slateAccent hover:text-slateAccent rounded-[6px] transition-colors">
+          LinkedIn ↗
+        </a>
+      </div>
+
+      <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-stone">
+        <span>© 2026 Manuel Polanco · Systems Engineering</span>
+        <span>
+          Static HTML &amp; CSS ·
+          <a href="https://www.flaticon.com/free-icons/deer" title="Deer icons" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Deer icons created by Delwar018 - Flaticon</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Interactive Case Study Slide-Over Drawer -->
+  <div id="drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <!-- Backdrop -->
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-ink/35 opacity-0"></div>
+
+    <!-- Panel -->
+    <aside id="drawer-panel"
+           class="drawer-panel absolute top-0 right-0 h-full w-full max-w-xl bg-paper border-l border-hairline translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-hairline flex items-center justify-between gap-4 bg-paper">
+        <div>
+          <p id="drawer-tag" class="font-mono text-xs text-earth mb-1">Case Study</p>
+          <h3 id="drawer-title" class="font-serif text-2xl text-ink">Project Title</h3>
+        </div>
+        <button id="drawer-close" type="button" aria-label="Close case study notes"
+                class="w-9 h-9 inline-flex items-center justify-center rounded-[6px] border border-hairline bg-surface text-stone hover:text-ink hover:border-ink/40 transition-colors font-mono text-sm">
+          ✕
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div id="drawer-content" class="drawer-scroll flex-1 overflow-y-auto px-6 py-6 space-y-6 text-sm leading-relaxed text-stone">
+        <!-- Populated dynamically by vanilla JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-6 py-4 border-t border-hairline bg-surface flex items-center justify-between gap-4">
+        <span id="drawer-status" class="font-mono text-xs text-stone">Architecture notes</span>
+        <a id="drawer-repo" href="https://github.com/hightide-aless" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-slateAccent hover:bg-slateAccentHover rounded-[6px] transition-colors">
+          View Repository ↗
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Display preferences and case study drawer -->
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const textSizeButton = document.getElementById("text-size-button");
+      const textScales = ["small", "default", "large"];
+
+      function renderPreferences() {
+        const theme = root.dataset.theme || "light";
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        themeToggle.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
+        themeToggle.innerHTML = isDark
+          ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.7A9 9 0 1 1 11.3 3a7 7 0 0 0 9.7 9.7Z"/></svg>';
+
+        const scale = root.dataset.textScale || "default";
+        textSizeButton.textContent = scale === "small" ? "A−" : scale === "large" ? "A+" : "A";
+        textSizeButton.setAttribute("aria-label", `Text size: ${scale}. Activate to change.`);
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        localStorage.setItem("portfolio-theme", nextTheme);
+        renderPreferences();
+      });
+
+      textSizeButton.addEventListener("click", () => {
+        const current = root.dataset.textScale || "default";
+        const next = textScales[(textScales.indexOf(current) + 1) % textScales.length];
+        root.dataset.textScale = next;
+        localStorage.setItem("portfolio-text-scale", next);
+        renderPreferences();
+      });
+
+      renderPreferences();
+
+      const PROJECTS = {
+        flujopro: {
+          tag: 'Featured · Implemented locally · AWS proposed',
+          title: 'FlujoPro',
+          status: 'Local Docker demo + AWS proposal',
+          repo: 'https://github.com/hightide-aless/FLUJOPRO',
+          html: `
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Overview</h4>
+              <p>
+                FlujoPro started as a TypeScript and Express commission tracker and was reworked into a container security and cloud architecture case study. It demonstrates how to harden a single container local demo today while documenting an honest AWS migration path for tomorrow.
+              </p>
+            </div>
+
+            <!-- Replace this box with your real dashboard <img> tag when ready -->
+            <div class="bg-surface border border-hairline rounded-[6px] p-4 space-y-3">
+              <div class="flex items-center justify-between font-mono text-[11px] text-stone">
+                <span>ARCHITECTURE SCHEMATIC</span>
+                <span>Current vs. Proposed</span>
+              </div>
+              <svg viewBox="0 0 460 175" class="w-full h-auto" role="img" aria-label="FlujoPro current local Docker versus proposed AWS architecture schematic">
+                <!-- Left: Implemented Local -->
+                <rect x="4" y="6" width="196" height="162" rx="4" fill="#F7F4EE" stroke="#1F1D1A" stroke-width="1"/>
+                <text x="14" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="#1F1D1A">IMPLEMENTED (LOCAL)</text>
+                <rect x="18" y="38" width="168" height="32" rx="3" fill="#FAF8F5" stroke="#3B82A6" stroke-width="1"/>
+                <text x="102" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1F1D1A">Browser · localhost:3000</text>
+                <line x1="102" y1="70" x2="102" y2="86" stroke="#1F1D1A" stroke-width="1"/>
+                <rect x="18" y="86" width="168" height="36" rx="3" fill="#FAF8F5" stroke="#1F1D1A" stroke-width="1"/>
+                <text x="102" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#1F1D1A">Docker App (non root node)</text>
+                <text x="102" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C5348">/healthz · scrypt · JSON stdout</text>
+                <line x1="102" y1="122" x2="102" y2="134" stroke="#1F1D1A" stroke-width="1"/>
+                <rect x="18" y="134" width="168" height="24" rx="3" fill="#EFEAE0" stroke="#D8CFC2" stroke-width="1"/>
+                <text x="102" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1F1D1A">Volume: SQLite + File Sessions</text>
+
+                <!-- Arrow between -->
+                <line x1="205" y1="88" x2="233" y2="88" stroke="#8B6B4A" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <polygon points="233,84 240,88 233,92" fill="#8B6B4A"/>
+
+                <!-- Right: Proposed AWS -->
+                <rect x="244" y="6" width="212" height="162" rx="4" fill="#F7F4EE" stroke="#3B82A6" stroke-width="1" stroke-dasharray="4 3"/>
+                <text x="254" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="#3B82A6">PROPOSED (NOT DEPLOYED)</text>
+                <rect x="258" y="38" width="184" height="26" rx="3" fill="#FAF8F5" stroke="#3B82A6" stroke-width="1" stroke-dasharray="3 2"/>
+                <text x="350" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1F1D1A">AWS WAF → ALB (ACM TLS)</text>
+                <line x1="350" y1="64" x2="350" y2="76" stroke="#3B82A6" stroke-width="1" stroke-dasharray="2 2"/>
+                <rect x="258" y="76" width="184" height="30" rx="3" fill="#FAF8F5" stroke="#3B82A6" stroke-width="1" stroke-dasharray="3 2"/>
+                <text x="350" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1F1D1A">ECS Fargate Tasks (/readyz)</text>
+                <line x1="304" y1="106" x2="304" y2="119" stroke="#3B82A6" stroke-width="1" stroke-dasharray="2 2"/>
+                <line x1="396" y1="106" x2="396" y2="119" stroke="#3B82A6" stroke-width="1" stroke-dasharray="2 2"/>
+                <rect x="258" y="119" width="90" height="38" rx="3" fill="#FAF8F5" stroke="#3B82A6" stroke-width="1" stroke-dasharray="3 2"/>
+                <text x="303" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#1F1D1A">RDS Postgres</text>
+                <text x="303" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#8B6B4A">Outbox → S3 Lock</text>
+                <rect x="356" y="119" width="86" height="38" rx="3" fill="#FAF8F5" stroke="#3B82A6" stroke-width="1" stroke-dasharray="3 2"/>
+                <text x="399" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#1F1D1A">Redis Store</text>
+                <text x="399" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#5C5348">Shared sessions</text>
+              </svg>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Honest Trade Offs</h4>
+              <ul class="space-y-1.5 list-disc pl-5">
+                <li><strong>Why AWS is not live:</strong> Provisioning always on NAT, ALB, RDS, and Redis for a portfolio demo burns money for zero extra signal.</li>
+                <li><strong>Database migration boundary:</strong> SQLite on EFS is not a drop in database. The target design swaps to RDS PostgreSQL with versioned pre deploy migrations.</li>
+                <li><strong>Audit integrity:</strong> Separates operational stdout logs in CloudWatch from an immutable business audit trail using a transactional outbox and S3 Object Lock.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 border-t border-hairline pt-4">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-earth">Sustainability Note</h4>
+              <p>
+                Multi stage builds and a tight .dockerignore reduce image size and transfer waste. Keeping the demo single process locally avoids idle cloud compute, and the workload is well suited for ARM64 / Graviton evaluation in a future cloud rollout.
+              </p>
+            </div>
+          `
+        },
+        'smart-access': {
+          tag: 'Full stack · Optional microservice',
+          title: 'Smart Access',
+          status: 'Refactored business operations portal',
+          repo: 'https://github.com/hightide-aless/SMARTACCESS',
+          html: `
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Overview</h4>
+              <p>
+                Originally built for a university community service term and refactored into a general business operations portal. It manages personnel rosters, field assignments, leave requests, temporary archival records, and templated PDF/HTML reports.
+              </p>
+            </div>
+
+            <figure class="overflow-hidden rounded-[6px] border border-hairline bg-surface">
+              <img src="docs/smart-access-dashboard.png"
+                   alt="Smart Access administrative dashboard"
+                   loading="lazy"
+                   class="block h-auto w-full" />
+            </figure>
+
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Architecture &amp; Boundaries</h4>
+              <ul class="space-y-1.5 list-disc pl-5">
+                <li><strong>Static frontend + Node.js API:</strong> Handles session authentication, role based access control, CRUD workflows, and report templates.</li>
+                <li><strong>Optional Python Flask microservice:</strong> Facial verification lives in a decoupled service so teams that do not need biometrics never have to run heavy Python dependencies.</li>
+                <li><strong>Data hygiene:</strong> Inactive personnel are archived separately from active rosters to keep everyday queries small.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 border-t border-hairline pt-4">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-earth">Sustainability Note</h4>
+              <p>
+                Isolating optional biometric compute prevents every deployment from paying the memory and startup cost of computer vision libraries. Clear retention policies for biometric templates also reduce both privacy risk and idle storage footprint.
+              </p>
+            </div>
+          `
+        },
+        petmatch: {
+          tag: 'Dual environment parity',
+          title: 'PETMATCH',
+          status: 'SQLite local / RDS MySQL opt in',
+          repo: 'https://github.com/hightide-aless/PETMATCH',
+          html: `
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Overview</h4>
+              <p>
+                A lightweight PHP web application for managing temporary foster homes, caregivers, and pet assignments with species, breed, and energy level tracking. Built with zero frontend build step so it stays fast and easy to inspect.
+              </p>
+            </div>
+
+            <figure class="overflow-hidden rounded-[6px] border border-hairline bg-surface">
+              <img src="docs/petmatch-dashboard.png"
+                   alt="PETMATCH pet management dashboard"
+                   loading="lazy"
+                   class="block h-auto w-full" />
+            </figure>
+
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Environment Parity Design</h4>
+              <ul class="space-y-1.5 list-disc pl-5">
+                <li><strong>Local default:</strong> SQLite stored inside a named Docker volume outside Apache's document root, paired with PHP file sessions.</li>
+                <li><strong>AWS ready opt in:</strong> Setting AWS_RDS_* variables switches config.php cleanly to MySQL on Amazon RDS, and SESSION_REDIS_* switches sessions to shared Redis / ElastiCache.</li>
+                <li><strong>Schema discipline:</strong> RDS tables are applied once via schema.mysql.sql rather than auto migrating on container boot.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 border-t border-hairline pt-4">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-earth">Sustainability Note</h4>
+              <p>
+                Skipping heavyweight PHP frameworks and frontend bundlers keeps the container footprint minimal and cold starts fast. Using a simple relational schema avoids over provisioning infrastructure for a modest workload.
+              </p>
+            </div>
+          `
+        }
+      };
+
+      const drawer = document.getElementById('drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+      const closeBtn = document.getElementById('drawer-close');
+      const titleEl = document.getElementById('drawer-title');
+      const tagEl = document.getElementById('drawer-tag');
+      const contentEl = document.getElementById('drawer-content');
+      const statusEl = document.getElementById('drawer-status');
+      const repoEl = document.getElementById('drawer-repo');
+
+      function openDrawer(projectKey) {
+        const data = PROJECTS[projectKey];
+        if (!data) return;
+
+        tagEl.textContent = data.tag;
+        titleEl.textContent = data.title;
+        statusEl.textContent = data.status;
+        repoEl.href = data.repo;
+        contentEl.innerHTML = data.html;
+
+        drawer.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+
+        // Trigger transition on next frame
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-x-full');
+        });
+
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-x-full');
+        document.body.classList.remove('overflow-hidden');
+
+        setTimeout(() => {
+          drawer.classList.add('hidden');
+        }, 280);
+      }
+
+      document.querySelectorAll('.open-drawer').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openDrawer(btn.getAttribute('data-project'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+          closeDrawer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
